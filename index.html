@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IzhSafe VPN — доступ к интернету без ограничений</title>
+    <meta name="description" content="IzhSafe VPN — быстрый и безопасный доступ к интернету. Без логов. Поддержка в Telegram.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230090ff' d='M8 0l8 4v4c0 5-3 8-8 8S0 13 0 8V4l8-4zm0 2.2L2 5v3c0 4.1 2.9 6.8 6 6.8s6-2.7 6-6.8V5L8 2.2zM5.5 8a2.5 2.5 0 115 0V9h.5A1.5 1.5 0 0112.5 10.5v1A1.5 1.5 0 0111 13H5a1.5 1.5 0 01-1.5-1.5v-1A1.5 1.5 0 015 9h.5V8zM7 8a1 1 0 102 0 1 1 0 00-2 0z'/%3E%3C/svg%3E"/>
+    <link rel="canonical" href="https://t.me/izhsafevpn_bot">
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #0f172a; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+      .container { max-width: 880px; margin: 0 auto; padding: 24px; }
+      header { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; padding: 16px 0 8px; }
+      .logo-svg { width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
+      .logo-svg svg { width: 100%; height: 100%; }
+      h1 { font-size: 32px; margin: 0; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+      h2 { font-size: 24px; margin: 28px 0 12px; font-weight: 600; color: #1e293b; }
+      p { margin: 8px 0; }
+      .hero { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+      .card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 16px; padding: 20px; transition: transform 0.2s, box-shadow 0.2s; }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); }
+      .cta { margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); transition: all 0.3s; }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6); }
+      .muted { color: rgba(255, 255, 255, 0.8); font-size: 16px; }
+      .note { margin-top: 20px; padding: 16px; border: 1px dashed rgba(255, 255, 255, 0.3); border-radius: 12px; background: rgba(255, 255, 255, 0.1); color: #1e293b; backdrop-filter: blur(5px); }
+      footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8); font-size: 14px; }
+      footer a { color: #fff; text-decoration: none; font-weight: 500; }
+      .legal { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+      .legal-section { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 16px; }
+      @media (prefers-color-scheme: dark) {
+        body { color: #e2e8f0; background: #0b1220; }
+        .hero, .card, .legal-section { background: #0f172a; border-color: #1f2a44; }
+        .note { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        footer { border-top-color: #1f2a44; }
+      }
+    </style>
+    <!-- Yandex.Metrika (вставьте ID) -->
+    <!-- <script type="text/javascript" >
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+      ym(YOUR_METRIKA_ID, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/YOUR_METRIKA_ID" style="position:absolute; left:-9999px;" alt="" /></div></noscript> -->
+    
+    <!-- Google Analytics 4 (вставьте Measurement ID) -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXX');
+    </script> -->
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo-svg">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <path d="M36 4L68 20v16c0 22-14 36-32 36S4 58 4 36V20l32-16z" fill="url(#shieldGrad)" stroke="#1e40af" stroke-width="2"/>
+            <path d="M36 10L12 22v14c0 18 13 30 24 30s24-12 24-30V22L36 10z" fill="none" stroke="#ffffff" stroke-width="2"/>
+            <path d="M28 32h16v8c0 2-2 4-4 4H32c-2 0-4-2-4-4v-8z" fill="#ffffff"/>
+            <circle cx="36" cy="36" r="2" fill="#3b82f6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>IzhSafe VPN — интернет без ограничений</h1>
+          <p class="muted">Быстро. Безопасно. Без логов. Поддержка в Telegram.</p>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h2>Что это за сервис</h2>
+        <p>IzhSafe VPN — это сервис безопасного подключения к сети. Он шифрует и защищает трафик в мобильных и Wi‑Fi сетях, помогает получить безопасный доступ к нужным онлайн‑сервисам при наличии сетевых ограничений. Сервис не предоставляет мобильный трафик и не влияет на подключение вашего оператора.</p>
+        <div class="features">
+          <div class="card"><strong>Безопасно</strong><br>Шифрование трафика. Мы не храним логи.</div>
+          <div class="card"><strong>Стабильно</strong><br>Высокая доступность и скорость соединения.</div>
+          <div class="card"><strong>Просто</strong><br>Запуск через Telegram‑бота за пару минут.</div>
+        </div>
+        <div class="cta">
+          <a class="btn" href="https://t.me/izhsafevpn_bot?utm_source=landing&utm_medium=button&utm_campaign=izhsafe" rel="noopener noreferrer" target="_blank">Перейти к боту</a>
+          <span class="muted">Телеграм: @izhsafevpn_bot</span>
+        </div>
+        <div class="note">
+          <strong>Важно:</strong> VPN шифрует и защищает трафик. Он не предоставляет мобильный трафик и не влияет на условия подключения вашего оператора.
+        </div>
+      </section>
+
+      <section class="hero" style="margin-top:16px;">
+        <h2>Как это работает</h2>
+        <p>VPN создаёт защищённый зашифрованный «туннель» между вашим устройством и сервером. Ваши данные передаются в зашифрованном виде, что снижает риски перехвата в публичных Wi‑Fi и мобильных сетях. VPN не генерирует трафик у оператора связи, не меняет тариф и не пополняет баланс.</p>
+      </section>
+
+      <section>
+        <h2>Как пользоваться</h2>
+        <ol>
+          <li>Откройте Telegram‑бота IzhSafe</li>
+          <li>Выберите тариф или тестовый доступ</li>
+          <li>Следуйте инструкциям бота для настройки</li>
+        </ol>
+      </section>
+
+      <footer>
+        <div class="legal">
+          <div class="legal-section">
+            <strong>Контакты</strong>
+            <p>Email поддержки: <a href="mailto:support@izhsafe.ru">support@izhsafe.ru</a></p>
+            <p>Telegram: <a href="https://t.me/izhsafevpn_bot" target="_blank" rel="noopener">@izhsafevpn_bot</a></p>
+          </div>
+          <div class="legal-section">
+            <strong>Политика конфиденциальности</strong>
+            <p>Мы не храним журналы активности пользователей (no‑logs). Обрабатываемые данные ограничены техническими метаданными, необходимыми для работы сервиса (например, время подключения и объём трафика). Данные не передаются третьим лицам, за исключением случаев, предусмотренных законом. Вы можете запросить удаление данных, написав на <a href="mailto:support@izhsafe.ru">support@izhsafe.ru</a>.</p>
+          </div>
+          <div class="legal-section">
+            <strong>Условия использования</strong>
+            <p>Сервис предоставляется «как есть». Пользователь обязуется соблюдать законодательство своей страны. Запрещено использовать сервис для противоправных действий, нарушения прав третьих лиц или распространения вредоносного ПО.</p>
+          </div>
+          <div class="legal-section">
+            <strong>Отказ от ответственности</strong>
+            <p>Сервис не предназначен для противоправных действий. Мы не несём ответственность за действия пользователей и работу внешних сетей/провайдеров. Используя сервис, вы соглашаетесь с указанными условиями.</p>
+          </div>
+        </div>
+        <p class="muted">© <span id="year"></span> IzhSafe VPN</p>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
